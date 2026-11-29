@@ -15,13 +15,17 @@ const listingInclude = {
   owner: { select: { id: true, name: true } },
 } satisfies Prisma.ListingInclude;
 
-@Injectable()
 /** Implementa as regras de negócio de publicação e consulta de anúncios. */
+@Injectable()
 export class ListingsService {
+  /** @param prisma - Cliente de banco de dados injetado pelo NestJS. */
   constructor(private readonly prisma: PrismaService) {}
   /**
    * Publica um anúncio pertencente ao usuário informado.
    *
+   * @param ownerId - Identificador do proprietário autenticado.
+   * @param dto - Dados validados do livro e do anúncio.
+   * @returns Anúncio recém-criado com livro, imagens e proprietário.
    * @throws {BadRequestException} Quando uma venda não informa preço.
    */
   async create(ownerId: string, dto: CreateListingDto) {
@@ -54,7 +58,12 @@ export class ListingsService {
       include: listingInclude,
     });
   }
-  /** Retorna anúncios disponíveis, opcionalmente filtrados por texto e modalidade. */
+  /**
+   * Retorna anúncios disponíveis, opcionalmente filtrados por texto e modalidade.
+   *
+   * @param query - Filtros de texto e modalidade recebidos pela rota pública.
+   * @returns Anúncios disponíveis ordenados da publicação mais recente.
+   */
   findAvailable(query: ListListingsDto) {
     const search = query.search?.trim();
     return this.prisma.listing.findMany({
@@ -74,7 +83,12 @@ export class ListingsService {
       orderBy: { createdAt: 'desc' },
     });
   }
-  /** Retorna todos os anúncios publicados pelo proprietário informado. */
+  /**
+   * Retorna todos os anúncios do proprietário, inclusive os indisponíveis.
+   *
+   * @param ownerId - Identificador do proprietário.
+   * @returns Anúncios do usuário ordenados da publicação mais recente.
+   */
   findMine(ownerId: string) {
     return this.prisma.listing.findMany({
       where: { ownerId },
@@ -85,6 +99,8 @@ export class ListingsService {
   /**
    * Consulta um anúncio pelo identificador.
    *
+   * @param id - Identificador do anúncio.
+   * @returns Anúncio com seus dados relacionados para exibição.
    * @throws {NotFoundException} Quando o anúncio não existe.
    */
   async findOne(id: string) {
@@ -98,6 +114,9 @@ export class ListingsService {
   /**
    * Cancela um anúncio do seu proprietário, desde que não exista negociação ativa.
    *
+   * @param id - Identificador do anúncio.
+   * @param ownerId - Identificador do usuário que solicita o cancelamento.
+   * @returns Anúncio atualizado com estado cancelado.
    * @throws {ForbiddenException} Quando o usuário não é o proprietário.
    * @throws {BadRequestException} Quando o anúncio está reservado ou em negociação.
    */

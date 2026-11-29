@@ -3,6 +3,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 /**
  * Cria o adaptador PostgreSQL utilizado pelo Prisma.
  *
+ * @returns Adaptador configurado com a URL de conexão do ambiente.
  * @throws {Error} Quando a variável `DATABASE_URL` não foi configurada.
  */
 export function createPrismaAdapter(): PrismaPg {

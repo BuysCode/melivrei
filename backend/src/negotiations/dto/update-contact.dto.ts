@@ -12,5 +12,6 @@ export class UpdateContactDto {
     message:
       'Informe o WhatsApp com código do país e DDD, usando de 8 a 15 dígitos.',
   })
+  /** Número com código do país e DDD, entre 8 e 15 dígitos, sem sinais. */
   whatsappNumber!: string;
 }

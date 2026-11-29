@@ -5,6 +5,7 @@ import { DatabaseModule } from './database/database.module.js';
 import { ListingsModule } from './listings/listings.module.js';
 import { NegotiationsModule } from './negotiations/negotiations.module.js';
 
+/** Compõe os módulos globais e funcionais da aplicação MeLivrei. */
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -14,5 +15,4 @@ import { NegotiationsModule } from './negotiations/negotiations.module.js';
     NegotiationsModule,
   ],
 })
-/** Raiz da composição dos módulos da aplicação MeLivrei. */
 export class AppModule {}

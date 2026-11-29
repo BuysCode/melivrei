@@ -6,7 +6,10 @@ import { createPrismaAdapter } from './database/prisma-adapter.js';
 
 const prisma = new PrismaClient({ adapter: createPrismaAdapter() });
 
-/** Instância Better Auth usada pelas rotas de sessão e pelo guarda de autenticação. */
+/**
+ * Configuração compartilhada do Better Auth para sessões, credenciais e modelos Prisma.
+ * As rotas são montadas sob `/api/auth` e o guarda consulta esta mesma instância.
+ */
 export const auth = betterAuth({
   appName: 'MeLivrei',
   baseURL: process.env.BETTER_AUTH_URL,

@@ -6,12 +6,7 @@ import { toNodeHandler } from 'better-auth/node';
 import { auth } from './auth.js';
 import { AppModule } from './app.module.js';
 
-/**
- * Inicializa o servidor HTTP, a validação global, a autenticação e a
- * documentação interativa da API.
- *
- * @returns Uma promessa resolvida após o NestJS começar a escutar a porta configurada.
- */
+/** Inicializa o servidor HTTP e registra os recursos globais da API. */
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     bodyParser: false,
